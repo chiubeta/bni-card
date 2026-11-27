@@ -206,6 +206,28 @@ h2 { font-size: clamp(26px, 4.4vw, 38px); line-height: 1.3; margin: 0 0 12px; fo
   .vids img { width: calc((100% - 16px) / 3); }
 }
 
+.works-2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 600px) { .works-2 { grid-template-columns: 1fr; } }
+
+/* ── 作品分類 ── */
+.works-intro { padding-bottom: 8px; }
+.works-intro .lead { margin-bottom: 20px; }
+.cat-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cat-chips a { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--edge); background: var(--panel); text-decoration: none; }
+.cat-chips a:hover { border-color: var(--edge-hi); background: var(--panel-hi); }
+.cat-chips span { grid-row: span 2; font-size: 26px; }
+.cat-chips b { font-size: 16px; }
+.cat-chips small { font-size: 13px; color: var(--muted); }
+@media (max-width: 760px) { .cat-chips { grid-template-columns: 1fr; } }
+.cat { padding: 56px 0 32px; }
+.cat .works { margin-top: 8px; }
+.v916 { position: relative; width: 100%; max-width: 340px; margin: 0 auto; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; border: 1px solid var(--edge); background: #111; }
+.v916[hidden] { display: none; }
+.v916 video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.vm-tabs { flex-wrap: wrap; justify-content: center; }
+.case-vm .media-note { text-align: center; }
+.v169 { background: #000; }
+
 /* ── 服務 ── */
 .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .svc { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
@@ -230,7 +252,8 @@ h2 { font-size: clamp(26px, 4.4vw, 38px); line-height: 1.3; margin: 0 0 12px; fo
 /* ── 課程 ── */
 .course { display: grid; grid-template-columns: 260px 1fr; gap: 32px; padding: 28px; align-items: center; }
 .course img { border-radius: 14px; border: 1px solid var(--edge); }
-.course h3 { font-size: 24px; margin: 6px 0 10px; }
+.course h3 { font-size: 24px; margin: 6px 0 6px; }
+.course-sub { margin: 0 0 14px; font-size: 15px; color: #c9d8ee; }
 .outcomes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
 .outcomes li { font-size: 14px; padding: 10px 12px; border-radius: 10px; background: var(--panel-hi); }
 .outcomes li b { color: var(--amber); margin-right: 6px; }
@@ -277,11 +300,9 @@ footer a { color: var(--cyan); text-decoration: none; margin: 0 8px; }
   <div class="wrap">
     <a class="brand" href="#top">邱一晉 Joey<small>AI SYSTEMS</small></a>
     <ul>
-      <li><a href="#interior">室內設計</a></li>
-      <li><a href="#poster-video">海報變短片</a></li>
-      <li><a href="#ai-quote">AI 工程助手</a></li>
-      <li><a href="#cases">精選案例</a></li>
-      <li><a href="#works">更多作品</a></li>
+      <li><a href="#line-auto">LINE 與自動化</a></li>
+      <li><a href="#systems">客製系統</a></li>
+      <li><a href="#media">AI 影像</a></li>
       <li><a href="#services">服務項目</a></li>
       <li><a href="#process">合作方式</a></li>
       <li><a href="#course">AI 課程</a></li>
@@ -327,100 +348,24 @@ footer a { color: var(--cyan); text-decoration: none; margin: 0 8px; }
   </div>
 </section>
 
-<section id="cases">
+<section id="cases" class="works-intro">
   <div class="wrap">
-    <p class="eyebrow">Featured cases</p>
-    <h2>精選案例</h2>
-    <p class="lead">給工作室的三個新方案，加上已經上線、每天有人在用的兩個產品。</p>
+    <p class="eyebrow">Works</p>
+    <h2>做過的作品</h2>
+    <p class="lead">依你想解決的事分成三類，點一下直接跳過去。</p>
+    <nav class="cat-chips" aria-label="作品分類">
+      <a href="#line-auto"><span aria-hidden="true">💬</span><b>LINE 助理與自動化</b><small>回訊息、提醒、每天自動跑</small></a>
+      <a href="#systems"><span aria-hidden="true">🧩</span><b>客製系統與工具</b><small>團隊平台、現場報價、提案</small></a>
+      <a href="#media"><span aria-hidden="true">🎬</span><b>AI 影像與影片</b><small>短影音、虛擬模特兒、電影感</small></a>
+    </nav>
+  </div>
+</section>
 
-    <!-- 案例 0：室內設計｜空間風格提案（只講要解決的痛點：設計師與業主的來回溝通） -->
-    <article class="panel case case-interior reveal" id="interior">
-      <div>
-        <div class="case-head"><span class="tag live">新方案</span><span class="tag">室內設計師專用</span></div>
-        <h3 class="pain-title">業主說不出想要什麼？</h3>
-        <p class="pain-sub">讓他用「點」的。</p>
-        <p class="pitch">在平板上點風格、勾喜歡的元素，需求自動整理好傳到你的 LINE。</p>
-        <div class="vs">
-          <div class="vs-row before"><b>以前</b><span>畫完 3D 才發現方向不對，一改再改</span></div>
-          <div class="vs-row after"><b>現在</b><span>第一次見面，業主就自己點出方向</span></div>
-        </div>
-        <div class="cta-mini">
-          <a class="btn btn-line js-line" href="https://line.me/ti/p/~beta0805" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-line"/></svg>用你的案場免費試做</a>
-          <a class="btn btn-ghost" href="style-proposal/?demo=1" target="_blank" rel="noopener">平板試玩 →</a>
-        </div>
-      </div>
-      <div class="case-media">
-        <div class="case-video">
-          <video id="interior-video" muted loop playsinline preload="none" poster="img/works/style-proposal-poster.jpg?v=4" aria-label="示範：業主在平板上點選風格、拖曳看改造前後、勾選喜歡的元素，需求摘要傳到設計師的 LINE">
-            <source data-src="img/works/style-proposal-loop.mp4?v=4" type="video/mp4">
-          </video>
-        </div>
-        <p class="media-note">示範案例為虛構；風格圖為概念提案，非施工圖</p>
-      </div>
-    </article>
-
-    <!-- 案例 0b：一張海報變展示片（W05；示範工作室為虛構） -->
-    <article class="panel case case-interior case-poster reveal" id="poster-video">
-      <div>
-        <div class="case-head"><span class="tag live">新方案</span><span class="tag">店家・工作室適用</span></div>
-        <h3 class="pain-title">讓圖片動起來</h3>
-        <p class="pain-sub">海報不再滑一下就過。</p>
-        <p class="pitch">你手上現成的海報，變成一支直式短片，限時動態、Reels、LINE 都能發。</p>
-        <div class="vs">
-          <div class="vs-row before"><b>以前</b><span>資訊全擠在一張圖，沒人看完</span></div>
-          <div class="vs-row after"><b>現在</b><span>一次講一件事，最後一幕就是預約資訊</span></div>
-        </div>
-        <div class="cta-mini">
-          <a class="btn btn-line js-line" href="https://line.me/ti/p/~beta0805" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-line"/></svg>拿你的海報免費試做</a>
-        </div>
-      </div>
-      <div class="case-media">
-        <div class="pv-tabs" role="tablist" aria-label="範例">
-          <button type="button" role="tab" aria-selected="true" data-pv="0">室內設計開放日</button>
-          <button type="button" role="tab" aria-selected="false" data-pv="1">AI 實戰課招生</button>
-        </div>
-        <div class="pv-pair" data-pv-pane="0">
-          <figure><img src="img/works/poster-demo.jpg?v=1" width="600" height="750" alt="原海報：森居設計空間規劃開放日，空屋照片、三種風格縮圖、三項服務與預約資訊" loading="lazy"><figcaption>原海報</figcaption></figure>
-          <figure><div class="pv-video"><video class="js-autovid" muted loop playsinline preload="none" poster="img/works/poster-video-poster.jpg?v=4" aria-label="展示片：空屋照片、同一空間三種風格依序掃入、開放日三項服務，最後停在原海報">
-            <source data-src="img/works/poster-video.mp4?v=4" type="video/mp4">
-          </video></div><figcaption>展示片</figcaption></figure>
-          <p class="media-note">示範工作室為虛構；風格圖為概念提案</p>
-        </div>
-        <div class="pv-pair pv-course" data-pv-pane="1" hidden>
-          <figure><img src="img/works/course-poster.jpg?v=1" width="600" height="900" alt="原海報：AI 小白的第一堂實戰課，講師照片、課程時間地點與四個課堂成果" loading="lazy"><figcaption>原海報</figcaption></figure>
-          <figure><div class="pv-video"><video class="js-autovid" muted loop playsinline preload="none" poster="img/works/course-video-poster.jpg?v=1" aria-label="招生短片：課程標題、四個課堂成果逐一介紹，最後停在原海報">
-            <source data-src="img/works/course-video.mp4?v=1" type="video/mp4">
-          </video></div><figcaption>招生短片</figcaption></figure>
-          <p class="media-note">2026 年 10 月實際開課的招生素材（場次已結束）</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- 案例 0c：AI 工程助手｜現場報價草稿（W15；示範畫面 AI 生成、單價為示範） -->
-    <article class="panel case case-interior case-quote reveal" id="ai-quote">
-      <div>
-        <div class="case-head"><span class="tag live">新方案</span><span class="tag">工程・統包・室內設計</span></div>
-        <h3 class="pain-title">AI 工程助手</h3>
-        <p class="pain-sub">細節我處理，決策交給你</p>
-        <ul class="feat aq-feat">
-          <li><strong>匯入你的規則</strong>：單價表、報價準則、客戶優惠、原料進貨價、叫貨量級距</li>
-          <li><strong>現場邊拍邊講</strong>，自動整理成一條條工項</li>
-          <li><strong>缺資料會追問</strong>：只問會影響金額的尺寸與規格</li>
-          <li><strong>提醒常漏項目</strong>：拆除清運、滿水測試、門片修短…</li>
-          <li><strong>開了才知道的另列待確認</strong>，不算進總價</li>
-          <li><strong>產出分項估價單草稿</strong>，師傅確認後才送出</li>
-        </ul>
-      </div>
-      <div class="case-media">
-        <div class="aq-video">
-          <video id="ai-quote-video" class="js-autovid" muted loop playsinline preload="none" poster="img/works/ai-quote-poster.jpg?v=1" aria-label="示範：師傅在老屋浴室、客廳、廚房邊拍邊講，AI 匯入老闆的規則後整理工項、追問、提醒漏項、列出待確認，最後產出估價單草稿">
-            <source data-src="img/works/ai-quote.mp4?v=1" type="video/mp4">
-          </video>
-          <button type="button" class="aq-sound" id="ai-quote-sound" aria-pressed="false">開啟聲音</button>
-        </div>
-        <p class="media-note">示範畫面為 AI 生成；單價為示範，實際以你的價目表為準</p>
-      </div>
-    </article>
+<section id="line-auto" class="cat">
+  <div class="wrap">
+    <p class="eyebrow">01 · LINE &amp; Automation</p>
+    <h2>LINE 助理與自動化</h2>
+    <p class="lead">在大家本來就在用的 LINE 裡，提醒、回覆、推播；後台的重複工作交給程式每天自動跑。</p>
 
     <!-- 案例 1：LINE 個人秘書 -->
     <article class="panel case reveal">
@@ -452,6 +397,93 @@ footer a { color: var(--cyan); text-decoration: none; margin: 0 8px; }
         <img src="img/works/secretary-cover.jpg" width="800" height="650" alt="捎捎：揹著郵差包、手拿行事曆卡的藍鵲吉祥物，標語「說一句話，重要的事幫你記」" loading="lazy">
         <img class="desk-only" src="img/works/secretary-menu.jpg" width="800" height="540" alt="LINE 圖文選單：今天、這週、我的記事、新增提醒、用說的、使用說明" loading="lazy">
         <p class="media-note desk-only">品牌吉祥物與 LINE 圖文選單皆為本案自行設計產出</p>
+      </div>
+    </article>
+
+    <div class="works works-2">
+        <div class="panel work reveal">
+        <div class="ico" aria-hidden="true">🗂️</div>
+        <h3>團隊知識庫 LINE Bot</h3>
+        <p>在 LINE 群組丟檔案，自動存進 Google Drive 並由 AI 建議分類；要找資料直接打「心血管保健」這樣的白話，回傳雲端連結。</p>
+        <span class="val">資料不再沉在聊天紀錄裡</span>
+      </div>
+        <div class="panel work reveal">
+          <div class="ico" aria-hidden="true">📰</div>
+          <h3>AI 日報自動推播</h3>
+          <p>每天的圖卡、文案、連結三個檔案一到位，就自動整理成一則訊息推播到 LINE；缺檔中午自動告警、送失敗會重試，金鑰不經過任何人手上。</p>
+          <span class="val">每天固定要發的東西，不用再自己盯</span>
+        </div>
+        <div class="panel work reveal">
+        <div class="ico" aria-hidden="true">📡</div>
+        <h3>自動化情報雷達</h3>
+        <p>每天自動抓取熱門關鍵字趨勢、機票價格、GitHub 爆紅 AI 專案，存成歷史紀錄、產出報表，有變化才推播到 LINE。</p>
+        <span class="val">讓程式替你盯盤，有事才通知</span>
+      </div>
+        <div class="panel work reveal">
+        <div class="ico" aria-hidden="true">📊</div>
+        <h3>業務報表自動判讀</h3>
+        <p>自動讀取會員後台報表，依規則篩出「快要失去資格、需要提醒」的名單並附判斷依據，取代每月逐列人工比對。</p>
+        <span class="val">幾十分鐘的比對，縮短到一句指令</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="systems" class="cat">
+  <div class="wrap">
+    <p class="eyebrow">02 · Custom systems</p>
+    <h2>客製系統與工具</h2>
+    <p class="lead">把散在群組、Excel、師傅腦袋裡的流程，做成手機點一點就能用的系統。</p>
+
+    <!-- 案例 0：室內設計｜空間風格提案（只講要解決的痛點：設計師與業主的來回溝通） -->
+    <article class="panel case case-interior reveal" id="interior">
+      <div>
+        <div class="case-head"><span class="tag live">新方案</span><span class="tag">室內設計師專用</span></div>
+        <h3 class="pain-title">業主說不出想要什麼？</h3>
+        <p class="pain-sub">讓他用「點」的。</p>
+        <p class="pitch">在平板上點風格、勾喜歡的元素，需求自動整理好傳到你的 LINE。</p>
+        <div class="vs">
+          <div class="vs-row before"><b>以前</b><span>畫完 3D 才發現方向不對，一改再改</span></div>
+          <div class="vs-row after"><b>現在</b><span>第一次見面，業主就自己點出方向</span></div>
+        </div>
+        <div class="cta-mini">
+          <a class="btn btn-line js-line" href="https://line.me/ti/p/~beta0805" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-line"/></svg>用你的案場免費試做</a>
+          <a class="btn btn-ghost" href="style-proposal/?demo=1" target="_blank" rel="noopener">平板試玩 →</a>
+        </div>
+      </div>
+      <div class="case-media">
+        <div class="case-video">
+          <video id="interior-video" muted loop playsinline preload="none" poster="img/works/style-proposal-poster.jpg?v=4" aria-label="示範：業主在平板上點選風格、拖曳看改造前後、勾選喜歡的元素，需求摘要傳到設計師的 LINE">
+            <source data-src="img/works/style-proposal-loop.mp4?v=4" type="video/mp4">
+          </video>
+        </div>
+        <p class="media-note">示範案例為虛構；風格圖為概念提案，非施工圖</p>
+      </div>
+    </article>
+
+    <!-- 案例 0c：AI 工程助手｜現場報價草稿（W15；示範畫面 AI 生成、單價為示範） -->
+    <article class="panel case case-interior case-quote reveal" id="ai-quote">
+      <div>
+        <div class="case-head"><span class="tag live">新方案</span><span class="tag">工程・統包・室內設計</span></div>
+        <h3 class="pain-title">AI 工程助手</h3>
+        <p class="pain-sub">細節我處理，決策交給你</p>
+        <ul class="feat aq-feat">
+          <li><strong>匯入你的規則</strong>：單價表、報價準則、客戶優惠、原料進貨價、叫貨量級距</li>
+          <li><strong>現場邊拍邊講</strong>，自動整理成一條條工項</li>
+          <li><strong>缺資料會追問</strong>：只問會影響金額的尺寸與規格</li>
+          <li><strong>提醒常漏項目</strong>：拆除清運、滿水測試、門片修短…</li>
+          <li><strong>開了才知道的另列待確認</strong>，不算進總價</li>
+          <li><strong>產出分項估價單草稿</strong>，師傅確認後才送出</li>
+        </ul>
+      </div>
+      <div class="case-media">
+        <div class="aq-video">
+          <video id="ai-quote-video" class="js-autovid" muted loop playsinline preload="none" poster="img/works/ai-quote-poster.jpg?v=1" aria-label="示範：師傅在老屋浴室、客廳、廚房邊拍邊講，AI 匯入老闆的規則後整理工項、追問、提醒漏項、列出待確認，最後產出估價單草稿">
+            <source data-src="img/works/ai-quote.mp4?v=1" type="video/mp4">
+          </video>
+          <button type="button" class="aq-sound" id="ai-quote-sound" aria-pressed="false">開啟聲音</button>
+        </div>
+        <p class="media-note">示範畫面為 AI 生成；單價為示範，實際以你的價目表為準</p>
       </div>
     </article>
 
@@ -493,16 +525,135 @@ footer a { color: var(--cyan); text-decoration: none; margin: 0 8px; }
         <p class="media-note">← 左右滑動看更多畫面 →</p>
       </div>
     </article>
+
+    <div class="works works-2">
+        <div class="panel work reveal">
+        <div class="ico" aria-hidden="true">📝</div>
+        <h3>證照考古題測驗系統</h3>
+        <p>把 18 份考古題 PDF 整理成 1,440 題線上測驗，可依科目、年度篩選，並分析出 127 組歷屆重複考題與高頻考點。</p>
+        <span class="val">適合補習班、企業內訓、題庫數位化</span>
+      </div>
+        <div class="panel work reveal">
+        <div class="ico" aria-hidden="true">🪪</div>
+        <h3>LINE 電子名片</h3>
+        <p>就是你正在看的這一頁，加上一套 LINE 可左右滑動的名片卡，一鍵轉傳給好友或群組，對方點開就能加好友、報名課程。</p>
+        <span class="val">交換名片，順便完成第一次行銷</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="works">
+<section id="media" class="cat">
   <div class="wrap">
-    <p class="eyebrow">More works</p>
-    <h2>更多作品</h2>
-    <p class="lead">從一次性的小工具到每天自動跑的流程，每個都是為了「少做一件重複的事」。</p>
+    <p class="eyebrow">03 · AI visuals</p>
+    <h2>AI 影像與影片</h2>
+    <p class="lead">行銷素材不用每次等外包：海報變短片、虛擬代言人、電影感形象片，改版只要重新生成。</p>
+
+    <!-- 案例 0b：一張海報變展示片（W05；示範工作室為虛構） -->
+    <article class="panel case case-interior case-poster reveal" id="poster-video">
+      <div>
+        <div class="case-head"><span class="tag live">新方案</span><span class="tag">店家・工作室適用</span></div>
+        <h3 class="pain-title">讓圖片動起來</h3>
+        <p class="pain-sub">海報不再滑一下就過。</p>
+        <p class="pitch">你手上現成的海報，變成一支直式短片，限時動態、Reels、LINE 都能發。</p>
+        <div class="vs">
+          <div class="vs-row before"><b>以前</b><span>資訊全擠在一張圖，沒人看完</span></div>
+          <div class="vs-row after"><b>現在</b><span>一次講一件事，最後一幕就是預約資訊</span></div>
+        </div>
+        <div class="cta-mini">
+          <a class="btn btn-line js-line" href="https://line.me/ti/p/~beta0805" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-line"/></svg>拿你的海報免費試做</a>
+        </div>
+      </div>
+      <div class="case-media">
+        <div class="pv-tabs" role="tablist" aria-label="範例">
+          <button type="button" role="tab" aria-selected="true" data-pv="0">室內設計開放日</button>
+          <button type="button" role="tab" aria-selected="false" data-pv="1">AI 實戰課招生</button>
+        </div>
+        <div class="pv-pair" data-pv-pane="0">
+          <figure><img src="img/works/poster-demo.jpg?v=1" width="600" height="750" alt="原海報：森居設計空間規劃開放日，空屋照片、三種風格縮圖、三項服務與預約資訊" loading="lazy"><figcaption>原海報</figcaption></figure>
+          <figure><div class="pv-video"><video class="js-autovid" muted loop playsinline preload="none" poster="img/works/poster-video-poster.jpg?v=4" aria-label="展示片：空屋照片、同一空間三種風格依序掃入、開放日三項服務，最後停在原海報">
+            <source data-src="img/works/poster-video.mp4?v=4" type="video/mp4">
+          </video></div><figcaption>展示片</figcaption></figure>
+          <p class="media-note">示範工作室為虛構；風格圖為概念提案</p>
+        </div>
+        <div class="pv-pair pv-course" data-pv-pane="1" hidden>
+          <figure><img src="img/works/course-poster.jpg?v=1" width="600" height="900" alt="原海報：AI 小白的第一堂實戰課，講師照片、課程時間地點與四個課堂成果" loading="lazy"><figcaption>原海報</figcaption></figure>
+          <figure><div class="pv-video"><video class="js-autovid" muted loop playsinline preload="none" poster="img/works/course-video-poster.jpg?v=1" aria-label="招生短片：課程標題、四個課堂成果逐一介紹，最後停在原海報">
+            <source data-src="img/works/course-video.mp4?v=1" type="video/mp4">
+          </video></div><figcaption>招生短片</figcaption></figure>
+          <p class="media-note">2026 年 10 月實際開課的招生素材（場次已結束）</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 案例：虛擬模特兒（人物為 AI 生成；三支範例分頁） -->
+    <article class="panel case case-interior case-vm reveal" id="virtual-model">
+      <div>
+        <div class="case-head"><span class="tag live">新方案</span><span class="tag">品牌・電商・自媒體</span></div>
+        <h3 class="pain-title">沒預算請模特兒？</h3>
+        <p class="pain-sub">做一位品牌專屬的虛擬代言人</p>
+        <p class="pitch">同一張臉、同一個人：拿產品拍短片、開口自我介紹、出門拍旅遊 vlog，想拍幾支就拍幾支。</p>
+        <div class="vs">
+          <div class="vs-row before"><b>以前</b><span>請模特兒、租棚、約時間，拍一次就是一筆預算</span></div>
+          <div class="vs-row after"><b>現在</b><span>換產品、換場景，重新生成就好，臉不會跑掉</span></div>
+        </div>
+        <div class="cta-mini">
+          <a class="btn btn-line js-line" href="https://line.me/ti/p/~beta0805" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-line"/></svg>聊聊你的品牌角色</a>
+        </div>
+      </div>
+      <div class="case-media">
+        <div class="pv-tabs vm-tabs" role="tablist" aria-label="虛擬模特兒範例">
+          <button type="button" role="tab" aria-selected="true" data-vm="0">產品短片</button>
+          <button type="button" role="tab" aria-selected="false" data-vm="1">開口自我介紹</button>
+          <button type="button" role="tab" aria-selected="false" data-vm="2">台北旅遊 vlog</button>
+        </div>
+        <div class="v916" data-vm-pane="0">
+          <video class="js-autovid" muted loop playsinline preload="none" poster="img/works/vm-reels-poster.jpg?v=1" aria-label="產品短片：虛擬模特兒拿著保濕精華示範使用，搭配產品字卡">
+            <source data-src="img/works/vm-reels.mp4?v=1" type="video/mp4">
+          </video>
+          <button type="button" class="aq-sound js-sound">開啟聲音</button>
+        </div>
+        <div class="v916" data-vm-pane="1" hidden>
+          <video class="js-autovid" muted loop playsinline preload="none" poster="img/works/vm-intro-poster.jpg?v=1" aria-label="自我介紹口播：虛擬模特兒對著鏡頭說話，附字幕">
+            <source data-src="img/works/vm-intro.mp4?v=1" type="video/mp4">
+          </video>
+          <button type="button" class="aq-sound js-sound">開啟聲音</button>
+        </div>
+        <div class="v916" data-vm-pane="2" hidden>
+          <video class="js-autovid" muted loop playsinline preload="none" poster="img/works/vm-vlog-poster.jpg?v=1" aria-label="台北旅遊 vlog：虛擬模特兒逛西門町、喝珍奶、到中正紀念堂與 101，每一鏡都自己開口介紹">
+            <source data-src="img/works/vm-vlog.mp4?v=1" type="video/mp4">
+          </video>
+          <button type="button" class="aq-sound js-sound">開啟聲音</button>
+        </div>
+        <p class="media-note">人物為 AI 生成，現實中不存在；對外發布時會標示 AI 生成內容</p>
+      </div>
+    </article>
+
+    <!-- 案例：塔羅之旅序章（電影感一鏡到底） -->
+    <article class="panel case case-interior case-tarot reveal" id="cinematic">
+      <div>
+        <div class="case-head"><span class="tag live">作品</span><span class="tag">品牌形象・活動開場</span></div>
+        <h3 class="pain-title">電影感短片</h3>
+        <p class="pain-sub">不用出動劇組</p>
+        <p class="pitch">五張塔羅牌，用「攝影機就是觀眾的眼睛」串成 63 秒一鏡到底。音效與配樂原創，對著腳步打拍子。</p>
+        <div class="vs">
+          <div class="vs-row before"><b>以前</b><span>AI 影片一鏡一鏡各自生成，接起來像幻燈片</span></div>
+          <div class="vs-row after"><b>現在</b><span>每一鏡的結尾就是下一鏡的開頭，一路走進去</span></div>
+        </div>
+      </div>
+      <div class="case-media">
+        <div class="case-video v169">
+          <video class="js-autovid" muted loop playsinline preload="none" poster="img/works/tarot-poster.jpg?v=1" aria-label="塔羅之旅序章：鏡頭一路穿過五張塔羅牌的場景，皇后站在金色宮殿階梯上">
+            <source data-src="img/works/tarot.mp4?v=1" type="video/mp4">
+          </video>
+          <button type="button" class="aq-sound js-sound">開啟聲音</button>
+        </div>
+        <p class="media-note">畫面、音效、配樂皆為 AI 生成與原創合成</p>
+      </div>
+    </article>
+
     <div class="works">
-      <div class="panel work wide reveal">
+        <div class="panel work wide reveal">
         <div class="txt">
           <div class="ico" aria-hidden="true">🎬</div>
           <h3>AI 行銷短影音</h3>
@@ -515,41 +666,11 @@ footer a { color: var(--cyan); text-decoration: none; margin: 0 8px; }
           <img src="img/works/video-fishoil.jpg" width="480" height="853" alt="成分拆解短片畫面：看標示比看廣告準" loading="lazy">
         </div>
       </div>
-      <div class="panel work reveal">
-        <div class="ico" aria-hidden="true">🗂️</div>
-        <h3>團隊知識庫 LINE Bot</h3>
-        <p>在 LINE 群組丟檔案，自動存進 Google Drive 並由 AI 建議分類；要找資料直接打「心血管保健」這樣的白話，回傳雲端連結。</p>
-        <span class="val">資料不再沉在聊天紀錄裡</span>
-      </div>
-      <div class="panel work reveal">
+        <div class="panel work reveal">
         <div class="ico" aria-hidden="true">👔</div>
         <h3>專業形象照工作室</h3>
         <p>一張生活照，產出商務形象照：去背、攝影棚背景、補光，或換上西裝的上半身照。臉部以原照為準，頭像模式全程在本機處理。</p>
         <span class="val">省下棚拍時間，照片仍然像本人</span>
-      </div>
-      <div class="panel work reveal">
-        <div class="ico" aria-hidden="true">📡</div>
-        <h3>自動化情報雷達</h3>
-        <p>每天自動抓取熱門關鍵字趨勢、機票價格、GitHub 爆紅 AI 專案，存成歷史紀錄、產出報表，有變化才推播到 LINE。</p>
-        <span class="val">讓程式替你盯盤，有事才通知</span>
-      </div>
-      <div class="panel work reveal">
-        <div class="ico" aria-hidden="true">📊</div>
-        <h3>業務報表自動判讀</h3>
-        <p>自動讀取會員後台報表，依規則篩出「快要失去資格、需要提醒」的名單並附判斷依據，取代每月逐列人工比對。</p>
-        <span class="val">幾十分鐘的比對，縮短到一句指令</span>
-      </div>
-      <div class="panel work reveal">
-        <div class="ico" aria-hidden="true">📝</div>
-        <h3>證照考古題測驗系統</h3>
-        <p>把 18 份考古題 PDF 整理成 1,440 題線上測驗，可依科目、年度篩選，並分析出 127 組歷屆重複考題與高頻考點。</p>
-        <span class="val">適合補習班、企業內訓、題庫數位化</span>
-      </div>
-      <div class="panel work reveal">
-        <div class="ico" aria-hidden="true">🪪</div>
-        <h3>LINE 電子名片</h3>
-        <p>就是你正在看的這一頁，加上一套 LINE 可左右滑動的名片卡，一鍵轉傳給好友或群組，對方點開就能加好友、報名課程。</p>
-        <span class="val">交換名片，順便完成第一次行銷</span>
       </div>
     </div>
   </div>
@@ -590,23 +711,25 @@ footer a { color: var(--cyan); text-decoration: none; margin: 0 8px; }
     <h2>不想外包？也可以自己學會</h2>
     <p class="lead">實體小班課與一對一陪跑，帶你把 AI 真正用進自己的工作。</p>
     <div class="panel course reveal">
-      <img src="img/course.jpg" width="1024" height="1536" alt="AI 小白的第一堂實戰課 海報" loading="lazy">
+      <img src="img/course.jpg?v=2" width="1024" height="1536" alt="打造你的 LINE 個人秘書 課程海報：能記帳、記行事曆，還能主動提醒" loading="lazy">
       <div>
         <span class="tag">實體小班課</span>
-        <h3>AI 小白的第一堂實戰課</h3>
+        <h3>打造你的 LINE 個人秘書</h3>
+        <p class="course-sub">不寫程式，跟著 ChatGPT 一步一步做。下課時手機裡就有一個自己的秘書。</p>
         <ul class="outcomes">
-          <li><b>01</b>打造你專屬的 AI 顧問</li>
-          <li><b>02</b>讓 AI 自己操作電腦、瀏覽器</li>
-          <li><b>03</b>記帳、計算機等小工具自己做</li>
-          <li><b>04</b>LINE 上的 24 小時秘書</li>
+          <li><b>01</b>記帳：一句話記一筆，自動統計本月</li>
+          <li><b>02</b>行程自動放進 Google 日曆</li>
+          <li><b>03</b>行程前主動提醒、每天早安摘要</li>
+          <li><b>04</b>再客製一個你自己想要的功能</li>
         </ul>
         <div class="info-rows" id="course-info">
-          <div><b>時間</b>11/7（六）14:00–16:00</div>
-          <div><b>地點</b>新北市中和區（啵啵哈哈鬆餅專賣）</div>
+          <div><b>時間</b>11/29（日）14:00–16:00</div>
+          <div><b>地點</b>新北市中和區（啵啵哈哈鬆餅）</div>
+          <div><b>準備</b>現場需使用筆電操作</div>
           <div><b>費用</b>600 元（含場地費、小點心）</div>
         </div>
         <div class="cta-row">
-          <a class="btn btn-line" href="https://docs.google.com/forms/d/e/1FAIpQLSeKzUN3lAfPUH5pFcaCfzYgez0CRfYhbKvoDqLdlZgkxyZh2w/viewform" target="_blank" rel="noopener">立即報名</a>
+          <a class="btn btn-line js-line" href="https://line.me/ti/p/~beta0805" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-line"/></svg>LINE 報名</a>
           <a class="btn btn-ghost js-line" href="https://line.me/ti/p/~beta0805" target="_blank" rel="noopener">預約一對一陪跑</a>
         </div>
       </div>
@@ -692,13 +815,36 @@ aqBtn.addEventListener('click', () => {
 });
 
 // 海報變短片：切換範例；隱藏那組的影片暫停，新顯示那組由上面的觀察器接手播放
-document.querySelectorAll('.pv-tabs button').forEach((btn) => btn.addEventListener('click', () => {
-  document.querySelectorAll('.pv-tabs button').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+document.querySelectorAll('[data-pv]').forEach((btn) => btn.addEventListener('click', () => {
+  document.querySelectorAll('[data-pv]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
   document.querySelectorAll('[data-pv-pane]').forEach((p) => {
     p.hidden = p.dataset.pvPane !== btn.dataset.pv;
     if (p.hidden) p.querySelector('video').pause();
   });
 }));
+
+// 虛擬模特兒：三支範例分頁；切走的那支暫停並恢復靜音
+document.querySelectorAll('[data-vm]').forEach((btn) => btn.addEventListener('click', () => {
+  document.querySelectorAll('[data-vm]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+  document.querySelectorAll('[data-vm-pane]').forEach((p) => {
+    p.hidden = p.dataset.vmPane !== btn.dataset.vm;
+    const v = p.querySelector('video');
+    if (p.hidden) { v.pause(); v.muted = true; const b = p.querySelector('.js-sound'); b.textContent = '開啟聲音'; b.setAttribute('aria-pressed', 'false'); }
+    else { const s = v.querySelector('source'); if (!s.src) { s.src = s.dataset.src; v.load(); } v.play().catch(() => {}); }
+  });
+}));
+
+// 通用開／關聲音（自動播放一律靜音，點了才出聲）
+document.querySelectorAll('.js-sound').forEach((b) => {
+  const v = b.parentElement.querySelector('video');
+  b.setAttribute('aria-pressed', 'false');
+  b.addEventListener('click', () => {
+    v.muted = !v.muted;
+    if (!v.muted) { const s = v.querySelector('source'); if (!s.src) { s.src = s.dataset.src; v.load(); } v.play().catch(() => {}); }
+    b.textContent = v.muted ? '開啟聲音' : '關閉聲音';
+    b.setAttribute('aria-pressed', String(!v.muted));
+  });
+});
 </script>
 </body>
 </html>

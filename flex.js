@@ -1,7 +1,7 @@
 // Flex Message 輪播：名片 → 課程招生 → 陪跑諮詢 → 4 張服務卡。瀏覽器與 node 共用（node 用來輸出 flex.json 給 Flex Simulator）
 (function (root) {
   const NAVY = "#0B1730";
-  const V = "?v=3"; // 換圖時改這個，避免 LINE 用到舊快取
+  const V = "?v=4"; // 換圖時改這個，避免 LINE 用到舊快取
   const CYAN = "#4FD8FF";
   const MUTED = "#9DB3D3";
   const LINE_GREEN = "#06C755";
@@ -71,18 +71,18 @@
     return {
       type: "bubble", size: "mega",
       hero: { type: "image", url: cfg.base + "img/course.jpg" + V, size: "full", aspectRatio: "2:3", aspectMode: "cover",
-        action: { type: "uri", label: "報名", uri: COURSE_FORM } },
+        action: { type: "uri", label: "報名", uri: cfg.lineAdd } },
       body: { type: "box", layout: "vertical", spacing: "sm", backgroundColor: NAVY, contents: [
         txt("AI 課程招生", { size: "sm", color: CYAN, weight: "bold" }),
-        txt("AI 小白的第一堂實戰課", { weight: "bold", size: "xl", color: "#FFFFFF" }),
+        txt("打造你的 LINE 個人秘書", { weight: "bold", size: "xl", color: "#FFFFFF" }),
         { type: "box", layout: "vertical", spacing: "xs", margin: "md", contents: [
-          infoRow("時間", "11/7（六）14:00–16:00"),
-          infoRow("地點", "中和區連城路469巷37號（啵啵哈哈鬆餅專賣）"),
+          infoRow("時間", "11/29（日）14:00–16:00"),
+          infoRow("地點", "中和區連城路469巷37號（啵啵哈哈鬆餅）"),
           infoRow("費用", "600 元（含場地費、小點心）"),
         ] },
       ] },
       footer: { type: "box", layout: "vertical", backgroundColor: NAVY, contents: [
-        btn("立即報名", COURSE_FORM, LINE_GREEN),
+        btn("LINE 報名", cfg.lineAdd, LINE_GREEN),
       ] },
     };
   }

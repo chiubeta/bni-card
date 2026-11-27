@@ -110,7 +110,7 @@
     "action": {
      "type": "uri",
      "label": "報名",
-     "uri": "https://docs.google.com/forms/d/e/1FAIpQLSeKzUN3lAfPUH5pFcaCfzYgez0CRfYhbKvoDqLdlZgkxyZh2w/viewform?usp=publish-editor"
+     "uri": "https://line.me/ti/p/~beta0805"
     }
    },
    "body": {
@@ -129,7 +129,7 @@
      },
      {
       "type": "text",
-      "text": "AI 小白的第一堂實戰課",
+      "text": "打造你的 LINE 個人秘書",
       "wrap": true,
       "weight": "bold",
       "size": "xl",
@@ -156,7 +156,7 @@
          },
          {
           "type": "text",
-          "text": "11/15（日）14:00–16:00",
+          "text": "11/29（日）14:00–16:00",
           "wrap": true,
           "size": "sm",
           "color": "#FFFFFF",
@@ -179,7 +179,7 @@
          },
          {
           "type": "text",
-          "text": "中和區連城路469巷37號（啵啵哈哈鬆餅專賣）",
+          "text": "中和區連城路469巷37號（啵啵哈哈鬆餅）",
           "wrap": true,
           "size": "sm",
           "color": "#FFFFFF",
@@ -226,8 +226,8 @@
       "color": "#06C755",
       "action": {
        "type": "uri",
-       "label": "立即報名",
-       "uri": "https://docs.google.com/forms/d/e/1FAIpQLSeKzUN3lAfPUH5pFcaCfzYgez0CRfYhbKvoDqLdlZgkxyZh2w/viewform?usp=publish-editor"
+       "label": "LINE 報名",
+       "uri": "https://line.me/ti/p/~beta0805"
       }
      }
     ]

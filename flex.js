@@ -1,7 +1,7 @@
 // Flex Message 輪播：名片 → 課程招生 → 陪跑諮詢 → 4 張服務卡。瀏覽器與 node 共用（node 用來輸出 flex.json 給 Flex Simulator）
 (function (root) {
   const NAVY = "#0B1730";
-  const V = "?v=4"; // 換圖時改這個，避免 LINE 用到舊快取
+  const V = "?v=5"; // 換圖時改這個，避免 LINE 用到舊快取
   const CYAN = "#4FD8FF";
   const MUTED = "#9DB3D3";
   const LINE_GREEN = "#06C755";
